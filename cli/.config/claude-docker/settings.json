@@ -14,5 +14,7 @@
   "tui": "fullscreen",
   "spinnerTipsEnabled": false,
   "prefersReducedMotion": true,
-  "autoMemoryEnabled": false
+  "autoMemoryEnabled": false,
+  "timeFormat": "24-hour",
+  "switchModelsOnFlag": false
 }

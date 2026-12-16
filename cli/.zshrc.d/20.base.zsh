@@ -49,4 +49,7 @@ preexec() { print -Pn "\e]0;[%M %2~] ${1//\%/%%}\a" }
 
 PS1='%B%F{10}[%m %F{13}${CLONE_TAG}%F{white}%2~%F{10}]$%f%b '
 
+# Claude/Docker
 export CLAUDE_DOCKER_SETTINGS="~/.config/claude-docker/settings.json"
+export TZ=$(timedatectl show -p Timezone --value)
+export DOCKER_CPUS=16
