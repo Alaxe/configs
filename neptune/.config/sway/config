@@ -46,6 +46,11 @@ output 'Dell Inc. DELL S3221QS 6TSNTB3' {
     mode 3840x2160
 }
 
+output 'Dell Inc. DELL S2721Q 4KQ4N43' {
+    scale 1.75
+    mode 3840x2160
+}
+
 output 'Dell Inc. DELL U2722DE FB12FH3' {
     scale 1.2
     mode 2560x1440
@@ -66,7 +71,7 @@ output 'Dell Inc. DELL U2722DE FB12FH3' {
 #
 
 exec swayidle -w timeout 600 'swaymsg "output * power off"' \
-    resume 'swaymsg "output * power on"' 
+    resume 'swaymsg "output * power on"'
 
 
 ### Input configuration
@@ -95,8 +100,12 @@ input "4176:1031:Yubico_YubiKey_OTP+FIDO+CCID" {
 exec nm-applet
 exec mako
 exec blueman-applet
-exec nm-online -q -t 30 && protonvpn connect --city Boston
-exec protonmail-bridge
+exec sh -c '\
+    gnome-keyring-daemon --unlock --replace --components=pkcs11,secrets \
+        < ~/.config/keyring-pw && \
+    nm-online -q -t 30 && \
+    protonvpn connect --city Boston && \
+    protonmail-bridge --no-window'
 
 ### Key bindings
 #
